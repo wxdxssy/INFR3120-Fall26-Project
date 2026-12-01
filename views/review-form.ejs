@@ -20,6 +20,7 @@
 
 
                 <form action="/reviews" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <p>
                         <label for="restaurant">Restaurant name</label>
                         <input type="text" id="restaurant" name="restaurant" required>

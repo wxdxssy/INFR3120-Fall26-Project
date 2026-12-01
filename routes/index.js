@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Review = require('../models/Review');
+const requireAuth = require('../middleware/requireAuth');
 
 // Display reviews from MongoDB, newest first
 router.get('/', async function(req, res, next) {
@@ -66,7 +67,7 @@ router.post('/reviews', async function(req, res, next) {
 });
 
 // Edit a saved review: load existing values into the edit form.
-router.get('/reviews/:id/edit', async function(req, res, next) {
+router.get('/reviews/:id/edit', requireAuth, async function(req, res, next) {
   try {
     if (!Review.db.base.isValidObjectId(req.params.id)) return res.sendStatus(404);
     const review = await Review.findById(req.params.id);
@@ -78,7 +79,7 @@ router.get('/reviews/:id/edit', async function(req, res, next) {
 });
 
 // Save an edited review with the same validation rules as creating one.
-router.post('/reviews/:id/edit', async function(req, res, next) {
+router.post('/reviews/:id/edit', requireAuth, async function(req, res, next) {
   try {
     if (!Review.db.base.isValidObjectId(req.params.id)) return res.sendStatus(404);
     const savedReview = await Review.findById(req.params.id);
@@ -122,7 +123,7 @@ router.post('/reviews/:id/edit', async function(req, res, next) {
 });
 
 // Delete only the selected review and return to the homepage.
-router.post('/reviews/:id/delete', async function(req, res, next) {
+router.post('/reviews/:id/delete', requireAuth, async function(req, res, next) {
   try {
     if (!Review.db.base.isValidObjectId(req.params.id)) return res.sendStatus(404);
     const deletedReview = await Review.findByIdAndDelete(req.params.id);

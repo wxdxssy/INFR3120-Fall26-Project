@@ -5,8 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campus Bites</title>
   <link rel="stylesheet" href="/Content/app.css">
+
+<style>
+  .campus-auth-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 14px 22px;
+    background: #17324d;
+    color: white;
+    font-family: Arial, sans-serif;
+  }
+
+  .campus-auth-nav > a {
+    color: white;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .campus-auth-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .campus-auth-actions form {
+    margin: 0;
+  }
+
+  .campus-auth-user {
+    color: #e2e8f0;
+    font-size: 14px;
+  }
+
+  .campus-auth-button {
+    display: inline-block;
+    padding: 9px 15px;
+    background: #16a34a;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .campus-auth-register {
+    color: white;
+    text-decoration: underline;
+  }
+</style>
+
 </head>
 <body>
+
+<nav class="campus-auth-nav" aria-label="Account navigation">
+  <a href="/">Campus Bites</a>
+
+  <div class="campus-auth-actions">
+    <% if (currentUser) { %>
+      <span class="campus-auth-user">
+        Welcome, <%= currentUser.name %>
+      </span>
+
+      <form action="/logout" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="campus-auth-button">
+          Logout
+        </button>
+      </form>
+    <% } else { %>
+      <a href="/login" class="campus-auth-button">Login</a>
+      <a href="/register" class="campus-auth-register">Register</a>
+    <% } %>
+  </div>
+</nav>
+
   <header>
     <img
       src="/Asset/images/campus-bites-logo.png"
@@ -46,10 +123,13 @@
                 <td><%= review.rating %> / 5</td>
                 <td><%= review.comment %></td>
                 <td>
-                  <a href="/reviews/<%= review._id %>/edit">Edit</a>
+                  <% if (currentUser) { %>
+<a href="/reviews/<%= review._id %>/edit">Edit</a>
                   <form action="/reviews/<%= review._id %>/delete" method="post" style="display:inline" onsubmit="return confirm('Delete this review?');">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button type="submit">Delete</button>
                   </form>
+<% } %>
                 </td>
               </tr>
             <% }); %>

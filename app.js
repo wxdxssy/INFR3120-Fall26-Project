@@ -8,6 +8,9 @@ let logger = require('morgan');
 const mongoose = require('mongoose');
 
 let indexRouter = require('./routes/index');
+const authRouter = require('./routes/auth');
+const configureSession = require('./config/session');
+const csrfProtection = require('./middleware/csrfProtection');
 
 // Connect to MongoDB Atlas
 // Pattern from professor's CRUD Part-1/config/app.js, adapted for environment variable
@@ -35,6 +38,28 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Create persistent MongoDB-backed login sessions.
+// This must run before any authentication or review routes.
+configureSession(app);
+
+// Make the authenticated user's session available to EJS views.
+app.use(function(req, res, next) {
+  res.locals.currentUser = req.session && req.session.userId
+    ? {
+        id: req.session.userId,
+        name: req.session.userName
+      }
+    : null;
+
+  next();
+});
+
+// Register and login routes must follow session middleware.
+app.use(csrfProtection);
+
+app.use('/', authRouter);
+
+// Existing review functionality remains available.
 app.use('/', indexRouter);
 
 // catch 404 and forward to error handler
