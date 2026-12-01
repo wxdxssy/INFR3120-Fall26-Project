@@ -8,6 +8,7 @@ let logger = require('morgan');
 const mongoose = require('mongoose');
 
 let indexRouter = require('./routes/index');
+const apiRouter = require('./routes/api');
 const authRouter = require('./routes/auth');
 const configureSession = require('./config/session');
 const csrfProtection = require('./middleware/csrfProtection');
@@ -60,6 +61,7 @@ app.use(csrfProtection);
 app.use('/', authRouter);
 
 // Existing review functionality remains available.
+app.use('/api', apiRouter);
 app.use('/', indexRouter);
 
 // catch 404 and forward to error handler

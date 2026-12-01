@@ -1,0 +1,271 @@
+<header class="topbar">
+  <div class="brand">
+    <img class="brand-logo" src="/campus-bites-logo.png" alt="Campus Bites logo" />
+    <div>
+      <h1>Campus Bites</h1>
+      <p>Student food discoveries</p>
+    </div>
+  </div>
+
+  <span class="app-label">Angular Edition</span>
+</header>
+
+<section class="campus-auth-section">
+  @if (sessionLoading()) {
+    <p class="auth-status">Checking your session...</p>
+  } @else if (currentUser(); as user) {
+    <div class="auth-navigation">
+      <span>Welcome, {{ user.name }}</span>
+      <button type="button"
+              [disabled]="authBusy()"
+              (click)="logout()">
+        Logout
+      </button>
+    </div>
+  } @else {
+    <div class="auth-navigation">
+      <span>Join the Campus Bites community</span>
+      <div class="auth-actions">
+        <button type="button" (click)="showAuth('login')">
+          Login
+        </button>
+        <button type="button" (click)="showAuth('register')">
+          Register
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (authMode(); as mode) {
+    <div class="auth-panel">
+      <div class="auth-panel-heading">
+        <h2>{{ mode === 'login' ? 'Student Login' : 'Create an Account' }}</h2>
+        <button type="button" (click)="closeAuth()">
+          Close
+        </button>
+      </div>
+
+      <form (ngSubmit)="submitAuth()">
+        @if (mode === 'register') {
+          <label for="auth-name">Name</label>
+          <input id="auth-name"
+                 name="name"
+                 type="text"
+                 minlength="2"
+                 maxlength="80"
+                 autocomplete="name"
+                 [(ngModel)]="name"
+                 required />
+        }
+
+        <label for="auth-email">Email</label>
+        <input id="auth-email"
+               name="email"
+               type="email"
+               autocomplete="email"
+               [(ngModel)]="email"
+               required />
+
+        <label for="auth-password">Password</label>
+        <input id="auth-password"
+               name="password"
+               type="password"
+               minlength="8"
+               [attr.autocomplete]="mode === 'login' ? 'current-password' : 'new-password'"
+               [(ngModel)]="password"
+               required />
+
+        <button type="submit" [disabled]="authBusy()">
+          {{ authBusy() ? 'Please wait...' :
+             (mode === 'login' ? 'Login' : 'Register') }}
+        </button>
+      </form>
+    </div>
+  }
+
+  @if (authError()) {
+    <p class="auth-error" role="alert">{{ authError() }}</p>
+  }
+</section>
+
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">YOUR CAMPUS FOOD COMMUNITY</span>
+    <h2>Good food. Real student reviews.</h2>
+    <p>
+      Explore restaurants, discover new dishes, and see
+      what students are saying.
+    </p>
+  </section>
+
+
+<section class="campus-review-form" aria-label="Review management">
+  @if (reviewFormOpen()) {
+    <div class="review-editor">
+      <div class="review-editor-heading">
+        <h3>
+          {{ editingReviewId() ? 'Edit Review' : 'Write a Review' }}
+        </h3>
+        <button type="button" (click)="closeReviewForm()">
+          Cancel
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveReview()">
+        <label for="review-restaurant">Restaurant</label>
+        <input
+          id="review-restaurant"
+          name="restaurant"
+          type="text"
+          [(ngModel)]="formRestaurant"
+          required />
+
+        <label for="review-dish">Dish</label>
+        <input
+          id="review-dish"
+          name="dish"
+          type="text"
+          [(ngModel)]="formDish"
+          required />
+
+        <label for="review-price">Price (CAD)</label>
+        <input
+          id="review-price"
+          name="price"
+          type="number"
+          min="0"
+          step="0.01"
+          [(ngModel)]="formPrice"
+          required />
+
+        <label for="review-rating">Rating</label>
+        <select
+          id="review-rating"
+          name="rating"
+          [(ngModel)]="formRating"
+          required>
+          <option [ngValue]="1">1 star</option>
+          <option [ngValue]="2">2 stars</option>
+          <option [ngValue]="3">3 stars</option>
+          <option [ngValue]="4">4 stars</option>
+          <option [ngValue]="5">5 stars</option>
+        </select>
+
+        <label for="review-comment">Comment</label>
+        <textarea
+          id="review-comment"
+          name="comment"
+          rows="4"
+          [(ngModel)]="formComment"
+          required></textarea>
+
+        <button type="submit" [disabled]="reviewSaving()">
+          {{ reviewSaving() ? 'Saving...' :
+             (editingReviewId() ? 'Save Changes' : 'Post Review') }}
+        </button>
+      </form>
+    </div>
+  }
+
+  @if (reviewError()) {
+    <p class="review-feedback error" role="alert">
+      {{ reviewError() }}
+    </p>
+  }
+
+  @if (reviewNotice()) {
+    <p class="review-feedback success" role="status">
+      {{ reviewNotice() }}
+    </p>
+  }
+</section>
+
+<section class="reviews-section">
+    <div class="section-heading">
+      <div>
+        <h3>Latest reviews</h3>
+        <p>Live reviews from Campus Bites</p>
+      </div>
+
+      <div class="review-heading-actions">
+        <button type="button" (click)="openCreateReview()">
+          Write a Review
+        </button>
+        <button type="button" (click)="loadReviews()">
+          Refresh reviews
+        </button>
+      </div>
+    </div>
+
+    @if (loading()) {
+      <div class="message" role="status">
+        Loading campus reviews...
+      </div>
+    } @else if (error()) {
+      <div class="message error" role="alert">
+        <p>{{ error() }}</p>
+        <button type="button" (click)="loadReviews()">
+          Try again
+        </button>
+      </div>
+    } @else if (reviews().length === 0) {
+      <div class="message">
+        No reviews yet. Check back soon!
+      </div>
+    } @else {
+      <div class="review-grid">
+        @for (review of reviews(); track review._id) {
+          <article class="review-card">
+            <div class="card-top">
+              <div>
+                <span class="card-eyebrow">RESTAURANT</span>
+                <h4>{{ review.restaurant }}</h4>
+              </div>
+
+              <span class="rating">
+                ★ {{ review.rating }}/5
+              </span>
+            </div>
+
+            <p class="dish">{{ review.dish }}</p>
+
+            <p class="price">
+              {{ review.price | currency:'CAD' }}
+            </p>
+
+            <p class="comment">{{ review.comment }}</p>
+
+            @if (review.createdAt) {
+              <div class="date">
+                Reviewed {{ review.createdAt | date:'mediumDate' }}
+              </div>
+            }
+
+            @if (currentUser()) {
+              <div class="review-card-actions">
+                <button
+                  type="button"
+                  [disabled]="reviewSaving()"
+                  (click)="openEditReview(review)">
+                  Edit
+                </button>
+                <button
+                  type="button"
+                  class="delete-button"
+                  [disabled]="reviewSaving()"
+                  (click)="deleteReview(review)">
+                  Delete
+                </button>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    }
+  </section>
+</main>
+
+<footer>
+  Campus Bites · Ontario Tech University · Student Project
+</footer>

@@ -1,0 +1,408 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #17324d;
+  padding: 18px max(24px, calc((100% - 1100px) / 2));
+  color: white;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  display: block;
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: #d9e3ee;
+  font-size: 12px;
+}
+
+.app-label {
+  font-size: 12px;
+  border: 1px solid #8093a7;
+  padding: 8px 12px;
+  border-radius: 30px;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px 24px 80px;
+}
+
+.hero {
+  border-radius: 20px;
+  padding: 45px 36px;
+  background: linear-gradient(120deg, #17324d, #245e58);
+  color: white;
+}
+
+.eyebrow, .card-eyebrow {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  font-weight: 700;
+}
+
+.eyebrow {
+  color: #9fe3c1;
+}
+
+.hero h2 {
+  font-size: clamp(27px, 5vw, 42px);
+  margin: 14px 0;
+  line-height: 1.2;
+}
+
+.hero p {
+  line-height: 1.7;
+  color: #e1eaf0;
+  max-width: 570px;
+}
+
+.reviews-section {
+  margin-top: 38px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.section-heading h3 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.section-heading p {
+  margin: 7px 0 0;
+  color: #687789;
+}
+
+button {
+  border: 0;
+  background: #15945f;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0e774a;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+}
+
+.review-card {
+  background: white;
+  border: 1px solid #e2e8ef;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 5px 18px #17324d0a;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-eyebrow {
+  color: #7a8796;
+}
+
+.review-card h4 {
+  font-size: 21px;
+  margin: 9px 0 0;
+}
+
+.rating {
+  background: #fff3d4;
+  color: #7c5300;
+  border-radius: 20px;
+  padding: 7px 10px;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.dish {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.price {
+  color: #138556;
+  font-weight: 800;
+  font-size: 19px;
+  margin: 8px 0 18px;
+}
+
+.comment {
+  color: #576578;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.date {
+  border-top: 1px solid #edf0f4;
+  padding-top: 14px;
+  margin-top: 20px;
+  color: #7a8796;
+  font-size: 12px;
+}
+
+.message {
+  background: white;
+  padding: 35px;
+  border-radius: 14px;
+  text-align: center;
+  color: #657589;
+}
+
+.error {
+  color: #a42d2d;
+}
+
+.error button {
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #758294;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 32px 24px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+
+/* Student authentication section */
+.campus-auth-section {
+  max-width: 1100px;
+  margin: 16px auto 0;
+  padding: 0 24px;
+}
+
+.auth-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.auth-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.auth-panel {
+  max-width: 440px;
+  margin: 18px auto;
+  padding: 28px;
+  background: white;
+  border: 1px solid #e2e8ef;
+  border-radius: 16px;
+}
+
+.auth-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-panel-heading h2 {
+  font-size: 22px;
+}
+
+.auth-panel form {
+  display: grid;
+  gap: 10px;
+}
+
+.auth-panel label {
+  font-weight: 600;
+}
+
+.auth-panel input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bbc6d2;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.auth-panel form button {
+  margin-top: 12px;
+}
+
+.auth-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-error {
+  color: #aa3030;
+  margin: 14px 0;
+}
+
+.auth-status {
+  color: #657589;
+}
+
+@media (max-width: 600px) {
+  .auth-navigation {
+    flex-wrap: wrap;
+  }
+
+  .auth-panel {
+    padding: 20px;
+  }
+}
+
+
+/* Review creation and editing */
+.campus-review-form {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  padding: 0 24px;
+}
+
+.review-editor {
+  max-width: 620px;
+  margin: 20px auto;
+  padding: 28px;
+  background: white;
+  border: 1px solid #e2e8ef;
+  border-radius: 16px;
+}
+
+.review-editor-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.review-editor-heading h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.review-editor form {
+  display: grid;
+  gap: 10px;
+}
+
+.review-editor label {
+  font-weight: 600;
+}
+
+.review-editor input,
+.review-editor select,
+.review-editor textarea {
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  border: 1px solid #bac5d1;
+  border-radius: 8px;
+}
+
+.review-editor textarea {
+  resize: vertical;
+}
+
+.review-editor form button {
+  margin-top: 12px;
+}
+
+.review-heading-actions,
+.review-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-card-actions {
+  margin-top: 18px;
+}
+
+.review-card-actions button {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+.delete-button {
+  background: #a33333;
+}
+
+.delete-button:hover {
+  background: #832525;
+}
+
+.review-card-actions button:disabled,
+.review-editor button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.review-feedback {
+  padding: 14px;
+  border-radius: 9px;
+}
+
+.review-feedback.error {
+  background: #fff1f1;
+  color: #9c2929;
+}
+
+.review-feedback.success {
+  background: #eaf8f0;
+  color: #17673d;
+}
+
+@media (max-width: 600px) {
+  .review-editor {
+    padding: 20px;
+  }
+}
