@@ -1,0 +1,5 @@
+/api/* https://campus-bites-infr3120.onrender.com/api/:splat 200
+/login https://campus-bites-infr3120.onrender.com/login 200
+/register https://campus-bites-infr3120.onrender.com/register 200
+/logout https://campus-bites-infr3120.onrender.com/logout 200
+/* /index.html 200
