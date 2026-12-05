@@ -399,3 +399,26 @@ footer {
     padding: 20px;
   }
 }
+
+
+.auth-switch {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #17673d;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.auth-switch button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

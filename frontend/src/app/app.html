@@ -28,9 +28,7 @@
         <button type="button" (click)="showAuth('login')">
           Login
         </button>
-        <button type="button" (click)="showAuth('register')">
-          Register
-        </button>
+
       </div>
     </div>
   }
@@ -79,6 +77,24 @@
              (mode === 'login' ? 'Login' : 'Register') }}
         </button>
       </form>
+
+        <p class="auth-switch">
+          @if (mode === 'login') {
+            Don't have an account?
+            <button type="button"
+                    [disabled]="authBusy()"
+                    (click)="showAuth('register')">
+              Register here
+            </button>
+          } @else {
+            Already have an account?
+            <button type="button"
+                    [disabled]="authBusy()"
+                    (click)="showAuth('login')">
+              Login here
+            </button>
+          }
+        </p>
     </div>
   }
 
