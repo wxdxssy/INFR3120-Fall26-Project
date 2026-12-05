@@ -16,8 +16,8 @@
 
 .brand-logo {
   display: block;
-  width: 62px;
-  height: 62px;
+  width: 76px;
+  height: 76px;
   object-fit: contain;
   flex-shrink: 0;
 }
@@ -31,13 +31,6 @@
   margin: 4px 0 0;
   color: #d9e3ee;
   font-size: 12px;
-}
-
-.app-label {
-  font-size: 12px;
-  border: 1px solid #8093a7;
-  padding: 8px 12px;
-  border-radius: 30px;
 }
 
 main {
